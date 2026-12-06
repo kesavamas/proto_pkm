@@ -1,0 +1,333 @@
+{
+  "model": {
+    "name": "XGBoost + Ridge",
+    "short": "XGBoost residual (7 hari)",
+    "medium": "Ridge (1–6 bulan)",
+    "target": "Kelembapan tanah 0–7 cm (ERA5-Land)",
+    "training": "2015–2023",
+    "validation": "2024",
+    "test": "2025–2026",
+    "points": 15,
+    "features": 78,
+    "samples": 706365,
+    "scenario": "2026-10-12",
+    "dataSources": [
+      "Open-Meteo Archive — ERA5 / ERA5-Land (curah hujan, suhu, kelembapan, kelembapan tanah, ET0, radiasi, angin)",
+      "NOAA PSL — Oceanic Niño Index (ONI)",
+      "geoBoundaries — batas Kabupaten Tabanan"
+    ],
+    "limitations": [
+      "VHI satelit belum tersedia; kelembapan tanah ERA5-Land dipakai sebagai proksi kekeringan pertanian.",
+      "Horizon tahunan adalah skenario, bukan prediksi dengan skill teruji.",
+      "Data sensor IoT masih simulasi dan belum dipakai untuk melatih ulang model."
+    ]
+  },
+  "metrics": {
+    "short": {
+      "1": {
+        "r2": 0.9267274717473905,
+        "mae": 0.014143137234822856,
+        "rmse": 0.01901712276091648,
+        "n": 10470,
+        "accuracy": 0.7953199617956065,
+        "f1_macro": 0.6132894025086587,
+        "f1_drought": 0.8305975049244911,
+        "iters": 216
+      },
+      "2": {
+        "r2": 0.815458778751954,
+        "mae": 0.022919603954972924,
+        "rmse": 0.03017299378014856,
+        "n": 10455,
+        "accuracy": 0.6939263510282162,
+        "f1_macro": 0.4859908029436567,
+        "f1_drought": 0.6888501742160279,
+        "iters": 184
+      },
+      "3": {
+        "r2": 0.7312606936785212,
+        "mae": 0.027731258520779848,
+        "rmse": 0.03640364659842232,
+        "n": 10440,
+        "accuracy": 0.6435823754789272,
+        "f1_macro": 0.42193897267996816,
+        "f1_drought": 0.5952510422330977,
+        "iters": 98
+      },
+      "4": {
+        "r2": 0.6622227044487304,
+        "mae": 0.03108452069279573,
+        "rmse": 0.040802426696509596,
+        "n": 10425,
+        "accuracy": 0.6117026378896883,
+        "f1_macro": 0.38069114662267123,
+        "f1_drought": 0.5144157814871017,
+        "iters": 93
+      },
+      "5": {
+        "r2": 0.6211347957684973,
+        "mae": 0.03290052935801183,
+        "rmse": 0.043206044075648,
+        "n": 10410,
+        "accuracy": 0.5956772334293948,
+        "f1_macro": 0.3655520183036337,
+        "f1_drought": 0.47381642512077293,
+        "iters": 64
+      },
+      "6": {
+        "r2": 0.5906875677521171,
+        "mae": 0.03417813765868461,
+        "rmse": 0.04489817629980127,
+        "n": 10395,
+        "accuracy": 0.5796055796055796,
+        "f1_macro": 0.3450497637413098,
+        "f1_drought": 0.4378367591299142,
+        "iters": 70
+      },
+      "7": {
+        "r2": 0.5575878915239889,
+        "mae": 0.03538516857874965,
+        "rmse": 0.0466784004664772,
+        "n": 10380,
+        "accuracy": 0.5722543352601156,
+        "f1_macro": 0.3359842471044233,
+        "f1_drought": 0.4182433778131846,
+        "iters": 75
+      }
+    },
+    "medium": {
+      "30": {
+        "r2": 0.6866440938575121,
+        "mae": 0.025763044130502517,
+        "rmse": 0.03396179122751174,
+        "n": 10035,
+        "z_r2": 0.3780739799034727,
+        "accuracy": 0.5550572994519183,
+        "f1_macro": 0.3493826996591524,
+        "f1_drought": 0.45507584597432904
+      },
+      "60": {
+        "r2": 0.7044002534092415,
+        "mae": 0.02407504322702569,
+        "rmse": 0.03164579202289697,
+        "n": 9585,
+        "z_r2": 0.3550761158607546,
+        "accuracy": 0.5528429838288993,
+        "f1_macro": 0.32176039043132904,
+        "f1_drought": 0.34024896265560167
+      },
+      "90": {
+        "r2": 0.6843520178997572,
+        "mae": 0.023811993616119367,
+        "rmse": 0.031135478985676906,
+        "n": 9135,
+        "z_r2": 0.33580794180456275,
+        "accuracy": 0.59584017515052,
+        "f1_macro": 0.325993916319394,
+        "f1_drought": 0.1941678520625889
+      },
+      "180": {
+        "r2": 0.3983351075595677,
+        "mae": 0.026373835878239896,
+        "rmse": 0.033898343406019035,
+        "n": 7785,
+        "z_r2": 0.15710199113834677,
+        "accuracy": 0.6883750802825948,
+        "f1_macro": 0.25050844731640143,
+        "f1_drought": 0.0
+      }
+    },
+    "avg_7d_r2": 0.700725700524457
+  },
+  "comparison": [
+    {
+      "horizon": "7 hari",
+      "algorithm": "XGBoost (residual)",
+      "r2": 0.5575878915239889,
+      "mae": 0.03538516857874965,
+      "rmse": 0.0466784004664772
+    },
+    {
+      "horizon": "7 hari",
+      "algorithm": "Random Forest (residual)",
+      "r2": 0.5499287622141118,
+      "mae": 0.03567288914382541,
+      "rmse": 0.047080719709030584
+    },
+    {
+      "horizon": "7 hari",
+      "algorithm": "Persistensi",
+      "r2": 0.47353518420520635,
+      "mae": 0.03863159922928709,
+      "rmse": 0.05091985277424768
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "Ridge",
+      "r2": 0.6843520178997572,
+      "mae": 0.023811993616119367,
+      "rmse": 0.031135478985676906
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "XGBoost",
+      "r2": 0.48351530730731296,
+      "mae": 0.030525886652236288,
+      "rmse": 0.03982747465683694
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "Random Forest",
+      "r2": 0.5302397714491702,
+      "mae": 0.02918049173373637,
+      "rmse": 0.03798325378178191
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "Jaringan Saraf (MLP)",
+      "r2": 0.30179398181736006,
+      "mae": 0.03249499850811443,
+      "rmse": 0.04630691367995188
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "Persistensi",
+      "r2": 0.2644409228723781,
+      "mae": 0.03629670619716596,
+      "rmse": 0.047529453663289215
+    },
+    {
+      "horizon": "3 bulan",
+      "algorithm": "Klimatologi",
+      "r2": 0.2081612963621703,
+      "mae": 0.0389234594727348,
+      "rmse": 0.04931424691657578
+    }
+  ],
+  "importance": {
+    "short": [
+      {
+        "feature": "z_now",
+        "value": 0.3513975143432617,
+        "kind": "gain"
+      },
+      {
+        "feature": "z_lag1",
+        "value": 0.11046493053436279,
+        "kind": "gain"
+      },
+      {
+        "feature": "oni",
+        "value": 0.07488326728343964,
+        "kind": "gain"
+      },
+      {
+        "feature": "doy_cos",
+        "value": 0.07016429305076599,
+        "kind": "gain"
+      },
+      {
+        "feature": "doy2_sin",
+        "value": 0.06576432287693024,
+        "kind": "gain"
+      },
+      {
+        "feature": "oni_lag90",
+        "value": 0.06574060767889023,
+        "kind": "gain"
+      },
+      {
+        "feature": "sm0_now",
+        "value": 0.0646100640296936,
+        "kind": "gain"
+      },
+      {
+        "feature": "doy_sin",
+        "value": 0.06425202637910843,
+        "kind": "gain"
+      },
+      {
+        "feature": "precip_lag1",
+        "value": 0.06269096583127975,
+        "kind": "gain"
+      },
+      {
+        "feature": "oni_lag30",
+        "value": 0.05795584246516228,
+        "kind": "gain"
+      },
+      {
+        "feature": "oni_lag180",
+        "value": 0.05764106661081314,
+        "kind": "gain"
+      },
+      {
+        "feature": "precip_sum7",
+        "value": 0.05696992576122284,
+        "kind": "gain"
+      }
+    ],
+    "medium": [
+      {
+        "feature": "oni_lag30",
+        "value": 1.081767752300139,
+        "kind": "coef"
+      },
+      {
+        "feature": "oni",
+        "value": -1.0358553933097896,
+        "kind": "coef"
+      },
+      {
+        "feature": "precip_anom30",
+        "value": -0.39386457344457143,
+        "kind": "coef"
+      },
+      {
+        "feature": "tmean_mean30",
+        "value": 0.39161278379489034,
+        "kind": "coef"
+      },
+      {
+        "feature": "sm0_mean90",
+        "value": 0.37698959314927694,
+        "kind": "coef"
+      },
+      {
+        "feature": "elev",
+        "value": 0.34190635791631596,
+        "kind": "coef"
+      },
+      {
+        "feature": "oni_lag180",
+        "value": -0.31520605980252425,
+        "kind": "coef"
+      },
+      {
+        "feature": "precip_sum90",
+        "value": -0.29925683571588724,
+        "kind": "coef"
+      },
+      {
+        "feature": "precip_sum30",
+        "value": 0.22660229990852496,
+        "kind": "coef"
+      },
+      {
+        "feature": "water_balance30",
+        "value": 0.21713245341165244,
+        "kind": "coef"
+      },
+      {
+        "feature": "sm0_now",
+        "value": 0.15930228127178883,
+        "kind": "coef"
+      },
+      {
+        "feature": "tmin_mean7",
+        "value": 0.15680821017111252,
+        "kind": "coef"
+      }
+    ]
+  }
+}

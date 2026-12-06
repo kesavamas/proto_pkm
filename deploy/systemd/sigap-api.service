@@ -1,0 +1,36 @@
+[Unit]
+Description=SIGAP forecast API (Python stdlib HTTP, 127.0.0.1:8000)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sigap
+Group=sigap
+WorkingDirectory=/opt/sigap
+
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+# Opsional: ALLOWED_ORIGINS=https://sigap.example.com
+EnvironmentFile=-/etc/sigap/api.env
+
+ExecStart=/opt/sigap/.venv/bin/python scripts/ml/forecast.py --serve 8000 --host 127.0.0.1
+
+Restart=always
+RestartSec=3
+TimeoutStartSec=120
+
+# Hardening: aplikasi hanya membaca file, tidak menulis ke disk.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/sigap
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

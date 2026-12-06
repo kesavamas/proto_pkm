@@ -1,0 +1,42 @@
+[
+  {
+    "id": "IOT-01",
+    "name": "Titik 1 — Tabanan",
+    "kecamatan": "Tabanan",
+    "lat": -8.5365,
+    "lng": 115.1245,
+    "status": "online"
+  },
+  {
+    "id": "IOT-02",
+    "name": "Titik 2 — Kediri",
+    "kecamatan": "Kediri",
+    "lat": -8.573,
+    "lng": 115.156,
+    "status": "online"
+  },
+  {
+    "id": "IOT-03",
+    "name": "Titik 3 — Selemadeg",
+    "kecamatan": "Selemadeg",
+    "lat": -8.493,
+    "lng": 115.033,
+    "status": "online"
+  },
+  {
+    "id": "IOT-04",
+    "name": "Titik 4 — Penebel",
+    "kecamatan": "Penebel",
+    "lat": -8.418,
+    "lng": 115.072,
+    "status": "online"
+  },
+  {
+    "id": "IOT-05",
+    "name": "Titik 5 — Baturiti",
+    "kecamatan": "Baturiti",
+    "lat": -8.332,
+    "lng": 115.131,
+    "status": "online"
+  }
+]

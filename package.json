@@ -1,0 +1,39 @@
+{
+  "name": "sigap-prototype",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "geo": "node scripts/build-geo.mjs",
+    "ml:fetch": "py -3 scripts/ml/fetch_data.py",
+    "ml:train": "py -3 scripts/ml/train.py",
+    "ml:dump": "py -3 scripts/ml/dump_weights.py",
+    "ml:reuse": "py -3 scripts/ml/reuse_weights.py",
+    "ml:verify-ridge": "py -3 scripts/ml/verify_ridge_json.py",
+    "ml:forecast": "py -3 scripts/ml/forecast.py",
+    "ml:forecast-future": "py -3 scripts/ml/forecast.py --future-out public/data/ml-forecast-future.json",
+    "ml:forecast-api": "py -3 scripts/ml/forecast.py --serve 8899",
+    "ml:verify-forecast": "py -3 scripts/ml/verify_forecast_scenario.py",
+    "ml:verify-target": "py -3 scripts/ml/verify_forecast_target.py"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.13.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@turf/turf": "^7.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.0.5"
+  }
+}

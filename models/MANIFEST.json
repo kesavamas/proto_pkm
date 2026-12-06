@@ -1,0 +1,116 @@
+{
+  "format": "sigap-model-weights-v1",
+  "generatedAt": "2026-12-06T01:43:08.057281+00:00",
+  "source": "C:\\Users\\kesavaMas\\Downloads\\proto_pkm\\scripts\\.cache\\models",
+  "training": {
+    "target": "Soil moisture 0-7cm (ERA5-Land) as drought proxy",
+    "short_horizons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "medium_horizons": [
+      30,
+      60,
+      90,
+      180
+    ],
+    "annual_note": "annual horizon is a scenario from the 6-month model"
+  },
+  "features": {
+    "count": 78,
+    "file": "features.json"
+  },
+  "models": {
+    "xgb_short_h1": {
+      "type": "xgboost-booster",
+      "horizon_days": 1,
+      "file": "xgboost/xgb_short_h1.json",
+      "sha256": "b9cfb8576d56147272a71b17328262d8ddffdc8bfcb3a86db839f98c9a6bb757",
+      "bytes": 2884700
+    },
+    "xgb_short_h2": {
+      "type": "xgboost-booster",
+      "horizon_days": 2,
+      "file": "xgboost/xgb_short_h2.json",
+      "sha256": "8ac526650b5e9c2a75f7f62f4e44ba6c29c926add6f789bbc37f978d7157cbfc",
+      "bytes": 2564167
+    },
+    "xgb_short_h3": {
+      "type": "xgboost-booster",
+      "horizon_days": 3,
+      "file": "xgboost/xgb_short_h3.json",
+      "sha256": "125a1bbbd50ee0a9e94c5fd763279348e4987ca9758dc836c88dfaddbd6a826f",
+      "bytes": 1742323
+    },
+    "xgb_short_h4": {
+      "type": "xgboost-booster",
+      "horizon_days": 4,
+      "file": "xgboost/xgb_short_h4.json",
+      "sha256": "3aa5eb534d181a13259425212d0f3f10e9397ef4ed6edc2047f273c41e5d1bce",
+      "bytes": 1707922
+    },
+    "xgb_short_h5": {
+      "type": "xgboost-booster",
+      "horizon_days": 5,
+      "file": "xgboost/xgb_short_h5.json",
+      "sha256": "a33e78d39e598378c323fb1b8ca049b44138ed2732bf3cc6becadbf42cd5108f",
+      "bytes": 1385767
+    },
+    "xgb_short_h6": {
+      "type": "xgboost-booster",
+      "horizon_days": 6,
+      "file": "xgboost/xgb_short_h6.json",
+      "sha256": "70b7d69977807c9feb5ecedc2fa49b8b9add7cd20e90b384ebc2338d1dd2a888",
+      "bytes": 1484879
+    },
+    "xgb_short_h7": {
+      "type": "xgboost-booster",
+      "horizon_days": 7,
+      "file": "xgboost/xgb_short_h7.json",
+      "sha256": "d5b75ecfd9113ef42fbc57aafe2b45c4d25e0a3a34f00e82bd342198d5ae55b2",
+      "bytes": 1575444
+    },
+    "ridge_h30": {
+      "type": "ridge-pipeline",
+      "horizon_days": 30,
+      "file": "ridge/ridge_h30.joblib",
+      "json_weights": "ridge/ridge_h30.json",
+      "sha256": "bf5c088f0573470f55780850be34a2f52d7a10e3fce8d361fb55dee975ace8e5",
+      "bytes": 4689
+    },
+    "ridge_h60": {
+      "type": "ridge-pipeline",
+      "horizon_days": 60,
+      "file": "ridge/ridge_h60.joblib",
+      "json_weights": "ridge/ridge_h60.json",
+      "sha256": "6a56ffa486476477224d065ae51f4c8347d3f407ca72cd3dfa8c3874faccf783",
+      "bytes": 4689
+    },
+    "ridge_h90": {
+      "type": "ridge-pipeline",
+      "horizon_days": 90,
+      "file": "ridge/ridge_h90.joblib",
+      "json_weights": "ridge/ridge_h90.json",
+      "sha256": "81b26aa7b49527f405df3b89ae9326954c3e8e2f6def636727e29fa73c26d547",
+      "bytes": 4689
+    },
+    "ridge_h180": {
+      "type": "ridge-pipeline",
+      "horizon_days": 180,
+      "file": "ridge/ridge_h180.joblib",
+      "json_weights": "ridge/ridge_h180.json",
+      "sha256": "e62f3697c3c6f4c417349f0eb4fe1d0a5d4f21b36f484785624deefca16bfcb9",
+      "bytes": 4689
+    }
+  },
+  "load_instructions": {
+    "xgboost": "import xgboost as xgb; b = xgb.Booster(); b.load_model('models/xgboost/xgb_short_h1.json'); y = b.predict(xgb.DMatrix(X[feature_order]))",
+    "ridge": "import joblib; pipe = joblib.load('models/ridge/ridge_h90.joblib'); y = pipe.predict(X[feature_order])  # or read models/ridge/ridge_h90.json for plain coefficients"
+  },
+  "verification": "py -3 scripts/ml/reuse_weights.py"
+}
